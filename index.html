@@ -553,7 +553,7 @@ html.nh-auth-locked body>*:not(#nhAuthGate):not(script):not(style){display:none!
 <section class="section" id="sections">
  <h2 class="section-title">أقسام الموقع</h2>
  <div class="cards">
-  <button type="button" class="forum-main-entry forum-home-entry" onclick="openPage('forum')"><span class="forum-entry-icon">۞</span><span class="forum-entry-copy"><b>منتدى الأعضاء</b><small>المواضيع الدينية • الدردشة • الرسائل • العلم والمعرفة</small></span><span class="forum-entry-arrow">◀</span></button>
+  <button type="button" class="forum-main-entry forum-home-entry" onclick="openPage('forum')"><span class="forum-entry-icon">۞</span><span class="forum-entry-copy"><b>منتدى الأبرار</b><small>المواضيع الدينية • الدردشة • الرسائل • العلم والمعرفة</small></span><span class="forum-entry-arrow">◀</span></button>
   <article class="card"><div class="icon">🎨</div><h3>تصاميم دينية</h3><p>بطاقات وخلفيات إسلامية قابلة للحفظ</p><button class="gold-btn" onclick="openPage('designs')">افتح القسم ◀</button></article>
   <article class="card"><div class="icon">🎼</div><h3>أناشيد دينية</h3><p>موشحات وأناشيد بصيغة MP3</p><button class="gold-btn" onclick="openPage('nasheeds')">افتح القسم ◀</button></article>
   <article class="card"><div class="icon">💿</div><h3>برامج دينية للتحميل</h3><p>20 برنامجاً وتطبيقاً ومصدراً موثوقاً</p><button class="gold-btn" onclick="openPage('programs')">افتح القسم ◀</button></article>
@@ -611,8 +611,8 @@ html.nh-auth-locked body>*:not(#nhAuthGate):not(script):not(style){display:none!
     <div class="visitor-account-actions"><label class="visitor-change-avatar" for="visitorAccountAvatarFile">📷 تغيير الصورة</label><input id="visitorAccountAvatarFile" type="file" accept="image/png,image/jpeg,image/webp"><button type="button" id="visitorAdminQuick" class="hidden nh-admin-quick">🛡️ إدارة المنتدى</button><button type="button" id="visitorSignOut">↪ تسجيل الخروج</button></div>
    </div>
    <div class="visitor-sections-heading"><span>✦</span><strong>فضاء أعضاء نور الهداية</strong><span>✦</span></div>
-   <button type="button" class="forum-main-entry" id="forumMainEntry" aria-expanded="true"><span class="forum-entry-icon">۞</span><span class="forum-entry-copy"><b>منتدى الأعضاء</b><small>الدردشة والمراسلة • العلم والمعرفة • مواضيع دينية يشاركها الأعضاء</small></span><span class="forum-entry-arrow">⌄</span></button>
-   <nav class="visitor-tabs" id="forumTools" aria-label="خدمات منتدى الأعضاء">
+   <button type="button" class="forum-main-entry" id="forumMainEntry" aria-expanded="true"><span class="forum-entry-icon">۞</span><span class="forum-entry-copy"><b>منتدى الأبرار</b><small>الدردشة والمراسلة • العلم والمعرفة • مواضيع دينية يشاركها الأعضاء</small></span><span class="forum-entry-arrow">⌄</span></button>
+   <nav class="visitor-tabs" id="forumTools" aria-label="خدمات منتدى الأبرار">
     <button type="button" class="active" data-vtab="feed"><span>📚</span><b>المواضيع الدينية</b><small>الأقسام والنشر</small></button>
     <button type="button" data-vtab="opinions"><span>💬</span><b>آراء الزوار</b><small>التعليقات والملاحظات</small></button>
     <button type="button" data-vtab="members"><span>👥</span><b>الأعضاء</b><small>دليل الأعضاء</small></button>
@@ -990,7 +990,7 @@ html.nh-auth-locked body>*:not(#nhAuthGate):not(script):not(style){display:none!
 
 <script>
 const defaults={
- forum:{icon:'۞',title:'منتدى الأعضاء',intro:'مساحة مستقلة لمواضيع الأعضاء الدينية والدردشة والرسائل والعلم والمعرفة.',content:''},
+ forum:{icon:'۞',title:'منتدى الأبرار',intro:'مساحة مستقلة لمواضيع الأعضاء الدينية والدردشة والرسائل والعلم والمعرفة.',content:''},
  designs:{icon:'🎨',title:'تصاميم دينية',intro:'معرض تصاميم وبطاقات وخلفيات دينية قابلة للحفظ.',content:''},
  nasheeds:{icon:'🎼',title:'أناشيد دينية',intro:'مكتبة صوتية للموشحات والأناشيد بصيغة MP3.',content:''},
  asma:{icon:'✨',title:'أسماء الله الحسنى',intro:'تعرّف على أسماء الله الحسنى ومعانيها المختصرة.',content:''},
@@ -1235,7 +1235,7 @@ function openPage(id){
  mawaez.classList.add('hidden');
  document.getElementById('prayerExplorer').classList.add('hidden');
  if(id==='forum'){
-  reader.classList.add('hidden');seerah.classList.add('hidden');document.getElementById('adhkarExplorer').classList.add('hidden');document.getElementById('prayerExplorer').classList.add('hidden');tawheed.classList.add('hidden');mawaez.classList.add('hidden');document.getElementById('videosExplorer').classList.add('hidden');document.getElementById('ebooksExplorer').classList.add('hidden');document.getElementById('encyclopediaExplorer').classList.add('hidden');c.classList.add('hidden');actions.classList.add('hidden');editor.classList.add('hidden');document.getElementById('forumExplorer').classList.remove('hidden');document.getElementById('viewTitle').textContent='منتدى الأعضاء';document.getElementById('viewIntro').textContent='اختر القسم الديني المناسب، وانشر موضوعك أو تواصل مع بقية الأعضاء.';
+  reader.classList.add('hidden');seerah.classList.add('hidden');document.getElementById('adhkarExplorer').classList.add('hidden');document.getElementById('prayerExplorer').classList.add('hidden');tawheed.classList.add('hidden');mawaez.classList.add('hidden');document.getElementById('videosExplorer').classList.add('hidden');document.getElementById('ebooksExplorer').classList.add('hidden');document.getElementById('encyclopediaExplorer').classList.add('hidden');c.classList.add('hidden');actions.classList.add('hidden');editor.classList.add('hidden');document.getElementById('forumExplorer').classList.remove('hidden');document.getElementById('viewTitle').textContent='منتدى الأبرار';document.getElementById('viewIntro').textContent='اختر القسم الديني المناسب، وانشر موضوعك أو تواصل مع بقية الأعضاء.';
  }else if(id==='quran'){
   c.classList.add('hidden');
   actions.classList.add('hidden');
