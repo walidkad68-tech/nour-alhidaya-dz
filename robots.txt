@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://nour-alhidaya-dz.netlify.app/sitemap.xml
