@@ -2293,39 +2293,40 @@ const nhOldRenderVideos=renderSheikhVideos;renderSheikhVideos=function(){nhOldRe
   if(!btn||btn.dataset.ready==='1')return;
   btn.dataset.ready='1';
   let timer=null,enabled=false,voices=[];
-  const phrase='صلّوا وسلّموا على نبينا محمد ﷺ';
-  const loadVoices=()=>{try{voices=window.speechSynthesis?.getVoices?.()||[]}catch(e){voices=[]}};
+  const phrase='اللهم صل وسلم على نبينا محمد ﷺ. أستغفر الله وأتوب إليه.';
+  const synth=window.speechSynthesis;
+  const loadVoices=()=>{try{voices=synth?.getVoices?.()||[]}catch(e){voices=[]}};
   loadVoices();
-  if(window.speechSynthesis)window.speechSynthesis.addEventListener?.('voiceschanged',loadVoices);
+  if(synth)synth.addEventListener?.('voiceschanged',loadVoices);
+  const scheduleNext=()=>{if(!enabled)return;clearTimeout(timer);timer=setTimeout(say,5*60*1000)};
   const say=()=>{
    if(!enabled)return;
-   if(!('speechSynthesis' in window)||typeof SpeechSynthesisUtterance==='undefined'){
-    status.textContent='هذا المتصفح لا يدعم النطق الصوتي. جرّب Chrome أو Edge مع تثبيت صوت عربي في إعدادات النظام.';return;
+   if(!synth||typeof SpeechSynthesisUtterance==='undefined'){
+    status.textContent='الصوت غير مدعوم في هذا المتصفح. جرّب Chrome أو Edge.';
+    scheduleNext();return;
    }
    try{
-    const synth=window.speechSynthesis;
     loadVoices();
     synth.cancel();
     const utterance=new SpeechSynthesisUtterance(phrase);
-    utterance.lang='ar-SA';utterance.rate=0.9;utterance.pitch=1;utterance.volume=1;
+    utterance.lang='ar-SA';utterance.rate=0.88;utterance.pitch=1;utterance.volume=1;
     const voice=voices.find(v=>/^ar([-_]|$)/i.test(v.lang||''));
     if(voice)utterance.voice=voice;
-    utterance.onstart=()=>{status.textContent='🔊 صلّوا وسلّموا على النبي ﷺ';box.classList.add('nh-speaking')};
-    utterance.onend=()=>{box.classList.remove('nh-speaking');if(enabled)status.textContent='التذكير القادم بعد 5 دقائق'};
-    utterance.onerror=(e)=>{box.classList.remove('nh-speaking');status.textContent='لم يبدأ الصوت ('+(e.error||'خطأ')+'). تأكد من صوت الجهاز ووجود صوت عربي.'};
-    // Delayed enqueue plus resume handles Chromium speech queues that remain paused.
-    setTimeout(()=>{if(!enabled)return;try{synth.speak(utterance);setTimeout(()=>{if(enabled&&synth.paused)synth.resume()},400);setTimeout(()=>{if(enabled&&synth.pending&&!synth.speaking)synth.resume()},1200)}catch(e){status.textContent='تعذر تشغيل التذكير الصوتي على هذا الجهاز'}},80);
-   }catch(e){status.textContent='تعذر تشغيل التذكير الصوتي على هذا الجهاز'}
+    utterance.onstart=()=>{status.textContent='🔊 الصلاة على النبي والاستغفار';box.classList.add('nh-speaking')};
+    utterance.onend=()=>{box.classList.remove('nh-speaking');if(enabled){status.textContent='الذكر القادم بعد 5 دقائق';scheduleNext()}};
+    utterance.onerror=(e)=>{box.classList.remove('nh-speaking');status.textContent='تعذر تشغيل الصوت: '+(e.error||'تحقق من صوت الجهاز') ;if(enabled)scheduleNext()};
+    synth.speak(utterance);
+    if(synth.paused)synth.resume();
+    setTimeout(()=>{if(enabled&&synth.paused)synth.resume()},500);
+   }catch(e){status.textContent='تعذر تشغيل الصوت على هذا الجهاز';scheduleNext()}
   };
-  const stop=()=>{enabled=false;if(timer)clearInterval(timer);timer=null;try{window.speechSynthesis?.cancel()}catch(e){}box.classList.remove('nh-speaking');btn.setAttribute('aria-pressed','false');btn.textContent='🔊 فعّل تذكير الصلاة على النبي';status.textContent='التذكير متوقف'};
+  const stop=()=>{enabled=false;clearTimeout(timer);timer=null;try{synth?.cancel()}catch(e){}box.classList.remove('nh-speaking');btn.setAttribute('aria-pressed','false');btn.textContent='🔊 فعّل تذكير الذكر';status.textContent='التذكير متوقف'};
   btn.addEventListener('click',()=>{
    if(enabled){stop();return}
    enabled=true;btn.setAttribute('aria-pressed','true');btn.textContent='⏸ إيقاف التذكير';status.textContent='جارٍ تشغيل الذكر الآن...';
    say();
-   if(timer)clearInterval(timer);
-   timer=setInterval(say,5*60*1000);
   });
-  document.addEventListener('visibilitychange',()=>{if(enabled&&!document.hidden&&window.speechSynthesis?.paused)window.speechSynthesis.resume()});
+  document.addEventListener('visibilitychange',()=>{if(enabled&&!document.hidden&&synth?.paused)synth.resume()});
  };
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
